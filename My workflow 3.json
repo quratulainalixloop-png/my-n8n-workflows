@@ -1,0 +1,99 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -512,
+        -16
+      ],
+      "id": "fa7107a7-e3c0-4d99-82b9-d9b28c6d4224",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -288,
+        -16
+      ],
+      "id": "126e3ba8-e8f9-4b21-9a55-3ccb2a34a026",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "sendTo": "quratulainalixloop@gmail.com                         ameerdin385@gmail.com       faizamanzoor2002@gmail.com",
+        "subject": "motivaton quotes",
+        "message": "={{$json.q}}-{{$json.a }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "8c7ad20d-0615-4792-b9e9-a0f0c5ea413a",
+      "name": "Send a message",
+      "webhookId": "81501e28-a1c4-4974-ac84-b608e22d3445",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Be5IFZ9qOgFvqII8",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ef6ccd75-416b-4723-b60c-c76904fe3a8a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "782ebf2c892b31476f2367cb6907497b9cbac33520ef4aad169a69ec298050f2"
+  },
+  "nodeGroups": [],
+  "id": "RdqhwsVGqtmAFQMS",
+  "tags": []
+}
